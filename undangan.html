@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Undangan Spesial ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffe6ee,#fff8fb);
+min-height:100vh;
+overflow:hidden;
+}
+
+.page{
+display:none;
+width:100%;
+min-height:100vh;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+
+.page.active{
+display:flex;
+}
+
+.card{
+background:white;
+max-width:500px;
+width:100%;
+padding:35px;
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+
+.cover{
+width:260px;
+height:260px;
+object-fit:cover;
+border-radius:20px;
+margin-bottom:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.15);
+}
+
+h1{
+color:#ff5d8f;
+margin-bottom:20px;
+}
+
+p{
+font-size:20px;
+line-height:1.8;
+}
+
+button{
+border:none;
+padding:16px 30px;
+border-radius:18px;
+font-size:18px;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.next{
+background:#ff5d8f;
+color:white;
+}
+
+.yes{
+background:#48c774;
+color:white;
+}
+
+.no{
+position:absolute;
+background:#ff5252;
+color:white;
+}
+
+#page2{
+position:relative;
+}
+
+.jadwal{
+font-size:22px;
+line-height:2;
+}
+
+.note{
+margin-top:20px;
+color:#ff5d8f;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio id="musik" loop>
+<source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page active" id="page1">
+
+<div class="card">
+
+<img
+class="cover"
+src="foto.jpg"
+onerror="this.src='https://picsum.photos/500';"
+
+>
+
+<h1>💌 Ada Pesan Untuk Dedek</h1>
+
+</p>
+
+<br><br>
+
+<button class="next" onclick="mulai()">
+
+Buka →
+
+</button>
+
+</div>
+
+</div>
+
+<div class="page" id="page2">
+
+<div>
+
+<h1>
+
+Dedek Mau Nonton Bioskop Bareng?
+
+</h1>
+
+<br><br>
+
+<button
+class="yes"
+onclick="nextPage(3)"
+
+>
+
+MAU ❤️
+
+</button>
+
+<button
+class="no"
+id="kabur"
+
+>
+
+TIDAK 🙈
+
+</button>
+
+</div>
+
+</div>
+
+<div class="page" id="page3">
+
+<div class="card">
+
+<h1>🎬 Jadwal Nonton</h1>
+
+<div class="jadwal">
+
+📅 19 Juni 2026
+
+<br>
+
+📆 Jumat
+
+<br>
+
+🕖 20.00 WITA
+
+</div>
+
+<div class="note">
+
+Tunggu Abang ya ✨❤️
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function nextPage(n){
+
+document
+.querySelectorAll(".page")
+.forEach(
+p=>p.classList.remove("active")
+);
+
+document
+.getElementById(
+"page"+n
+)
+.classList.add(
+"active");
+
+}
+
+function mulai(){
+
+const musik=
+document.getElementById(
+"musik"
+);
+
+musik.play()
+.catch(()=>{});
+
+nextPage(2);
+
+}
+
+const kabur=
+document.getElementById(
+"kabur"
+);
+
+kabur.addEventListener(
+"mouseover",
+()=>{
+
+let x=
+Math.random()
+*
+(window.innerWidth-180);
+
+let y=
+Math.random()
+*
+(window.innerHeight-100);
+
+kabur.style.left=
+x+"px";
+
+kabur.style.top=
+y+"px";
+
+}
+);
+
+</script>
+
+</body>
+</html>
